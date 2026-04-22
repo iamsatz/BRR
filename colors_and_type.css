@@ -1,0 +1,263 @@
+/* =========================================================================
+   BRR Liquor Soft — Design Tokens
+   Built on Untitled UI (v7.0). Brand accent uses the BRR red/blue from the
+   logo, overlaid on the Untitled UI gray + violet-supporting palette.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- Primitive: Gray (Untitled UI "Gray (light mode)") ---------- */
+  --gray-25:  #FDFDFD;
+  --gray-50:  #FAFAFA;
+  --gray-100: #F5F5F5;
+  --gray-200: #E9EAEB;
+  --gray-300: #D5D7DA;
+  --gray-400: #A4A7AE;
+  --gray-500: #717680;
+  --gray-600: #535862;
+  --gray-700: #414651;
+  --gray-800: #252B37;
+  --gray-900: #181D27;
+  --gray-950: #0A0D12;
+
+  /* ---------- Primitive: Brand (BRR — from logo) ---------- */
+  --brand-25:  #FFF5F5;
+  --brand-50:  #FEE9E9;
+  --brand-100: #FDD3D3;
+  --brand-200: #FAA5A5;
+  --brand-300: #F57878;
+  --brand-400: #EE4B4B;
+  --brand-500: #D8232B; /* BRR red — primary */
+  --brand-600: #B01820;
+  --brand-700: #8A1218;
+  --brand-800: #5E0C10;
+  --brand-900: #3A0609;
+  --brand-950: #1F0305;
+
+  /* ---------- Primitive: Accent (BRR blue — from logo ribbon) ---------- */
+  --accent-25:  #F5F9FF;
+  --accent-50:  #EAF2FC;
+  --accent-100: #CFE0F7;
+  --accent-200: #9BBEEE;
+  --accent-300: #5E97E3;
+  --accent-400: #2F6FC9;
+  --accent-500: #1E56B0; /* BRR navy — secondary */
+  --accent-600: #17408A;
+  --accent-700: #112F68;
+  --accent-800: #0A1F47;
+  --accent-900: #061230;
+
+  /* ---------- Primitive: Semantic (Untitled UI) ---------- */
+  --success-25:  #F6FEF9;
+  --success-50:  #ECFDF3;
+  --success-100: #DCFAE6;
+  --success-200: #ABEFC6;
+  --success-300: #75E0A7;
+  --success-400: #47CD89;
+  --success-500: #17B26A;
+  --success-600: #079455;
+  --success-700: #067647;
+  --success-800: #085D3A;
+  --success-900: #074D31;
+
+  --warning-25:  #FFFCF5;
+  --warning-50:  #FFFAEB;
+  --warning-100: #FEF0C7;
+  --warning-200: #FEDF89;
+  --warning-300: #FEC84B;
+  --warning-400: #FDB022;
+  --warning-500: #F79009;
+  --warning-600: #DC6803;
+  --warning-700: #B54708;
+  --warning-800: #93370D;
+  --warning-900: #7A2E0E;
+
+  --error-25:   #FFFBFA;
+  --error-50:   #FEF3F2;
+  --error-100:  #FEE4E2;
+  --error-200:  #FECDCA;
+  --error-300:  #FDA29B;
+  --error-400:  #F97066;
+  --error-500:  #F04438;
+  --error-600:  #D92D20;
+  --error-700:  #B42318;
+  --error-800:  #912018;
+  --error-900:  #7A271A;
+
+  /* ---------- Semantic: Text ---------- */
+  --text-primary:          var(--gray-900);
+  --text-primary-on-brand: #FFFFFF;
+  --text-secondary:        var(--gray-700);
+  --text-secondary-hover:  var(--gray-800);
+  --text-tertiary:         var(--gray-600);
+  --text-tertiary-hover:   var(--gray-700);
+  --text-quaternary:       var(--gray-500);
+  --text-white:            #FFFFFF;
+  --text-disabled:         var(--gray-500);
+  --text-placeholder:      var(--gray-500);
+  --text-placeholder-subtle: var(--gray-300);
+  --text-brand-primary:    var(--brand-700);
+  --text-brand-secondary:  var(--brand-600);
+  --text-error-primary:    var(--error-600);
+  --text-warning-primary:  var(--warning-600);
+  --text-success-primary:  var(--success-600);
+
+  /* ---------- Semantic: Border ---------- */
+  --border-primary:        var(--gray-300);
+  --border-secondary:      var(--gray-200);
+  --border-tertiary:       var(--gray-100);
+  --border-disabled:       var(--gray-300);
+  --border-brand:          var(--brand-500);
+  --border-brand-solid:    var(--brand-600);
+  --border-error:          var(--error-500);
+  --border-error-solid:    var(--error-600);
+
+  /* ---------- Semantic: Foreground (icons) ---------- */
+  --fg-primary:            var(--gray-900);
+  --fg-secondary:          var(--gray-700);
+  --fg-tertiary:           var(--gray-600);
+  --fg-quaternary:         var(--gray-500);
+  --fg-quinary:            var(--gray-400);
+  --fg-white:              #FFFFFF;
+  --fg-disabled:           var(--gray-400);
+  --fg-brand-primary:      var(--brand-500);
+  --fg-brand-secondary:    var(--brand-600);
+  --fg-error-primary:      var(--error-600);
+  --fg-warning-primary:    var(--warning-600);
+  --fg-success-primary:    var(--success-600);
+
+  /* ---------- Semantic: Background ---------- */
+  --bg-primary:            #FFFFFF;
+  --bg-primary-alt:        #FFFFFF;
+  --bg-primary-hover:      var(--gray-50);
+  --bg-secondary:          var(--gray-50);
+  --bg-secondary-alt:      var(--gray-50);
+  --bg-secondary-hover:    var(--gray-100);
+  --bg-tertiary:           var(--gray-100);
+  --bg-quaternary:         var(--gray-200);
+  --bg-active:             var(--gray-50);
+  --bg-disabled:           var(--gray-100);
+  --bg-disabled-subtle:    var(--gray-50);
+  --bg-overlay:            var(--gray-950);
+  --bg-brand-primary:      var(--brand-50);
+  --bg-brand-primary-alt:  var(--brand-100);
+  --bg-brand-secondary:    var(--brand-100);
+  --bg-brand-solid:        var(--brand-500);
+  --bg-brand-solid-hover:  var(--brand-600);
+  --bg-brand-section:      var(--brand-700);
+  --bg-error-primary:      var(--error-50);
+  --bg-error-secondary:    var(--error-100);
+  --bg-error-solid:        var(--error-600);
+  --bg-warning-primary:    var(--warning-50);
+  --bg-warning-solid:      var(--warning-600);
+  --bg-success-primary:    var(--success-50);
+  --bg-success-solid:      var(--success-600);
+
+  /* ---------- Radii (Untitled UI) ---------- */
+  --radius-none: 0px;
+  --radius-xxs:  2px;
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-3xl:  20px;
+  --radius-4xl:  24px;
+  --radius-full: 9999px;
+
+  /* ---------- Spacing (Untitled UI 4pt base) ---------- */
+  --space-none: 0px;
+  --space-xxs:  2px;
+  --space-xs:   4px;
+  --space-sm:   6px;
+  --space-md:   8px;
+  --space-lg:   12px;
+  --space-xl:   16px;
+  --space-2xl:  20px;
+  --space-3xl:  24px;
+  --space-4xl:  32px;
+  --space-5xl:  40px;
+  --space-6xl:  48px;
+  --space-7xl:  64px;
+  --space-8xl:  80px;
+  --space-9xl:  96px;
+  --space-10xl: 128px;
+
+  /* ---------- Shadows (Untitled UI) ---------- */
+  --shadow-xs:  0px 1px 2px 0px rgba(10,13,18,0.05);
+  --shadow-sm:  0px 1px 2px 0px rgba(10,13,18,0.06), 0px 1px 3px 0px rgba(10,13,18,0.10);
+  --shadow-md:  0px 2px 4px -2px rgba(10,13,18,0.06), 0px 4px 8px -2px rgba(10,13,18,0.10);
+  --shadow-lg:  0px 4px 6px -2px rgba(10,13,18,0.03), 0px 12px 16px -4px rgba(10,13,18,0.08);
+  --shadow-xl:  0px 8px 8px -4px rgba(10,13,18,0.03), 0px 20px 24px -4px rgba(10,13,18,0.08);
+  --shadow-2xl: 0px 24px 48px -12px rgba(10,13,18,0.18);
+  --shadow-3xl: 0px 32px 64px -12px rgba(10,13,18,0.14);
+
+  /* Ring shadows (for focus states) */
+  --ring-brand-shadow-xs: 0 0 0 4px rgba(216,35,43,0.24);
+  --ring-gray-shadow-xs:  0 0 0 4px rgba(152,162,179,0.14);
+  --ring-error-shadow-xs: 0 0 0 4px rgba(240,68,56,0.24);
+
+  /* ---------- Type ---------- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Display sizes (tight, negative letter-spacing) */
+  --display-2xl-size: 72px; --display-2xl-lh: 90px; --display-2xl-tracking: -0.02em;
+  --display-xl-size:  60px; --display-xl-lh:  72px; --display-xl-tracking:  -0.02em;
+  --display-lg-size:  48px; --display-lg-lh:  60px; --display-lg-tracking:  -0.02em;
+  --display-md-size:  36px; --display-md-lh:  44px; --display-md-tracking:  -0.02em;
+  --display-sm-size:  30px; --display-sm-lh:  38px; --display-sm-tracking:  0;
+  --display-xs-size:  24px; --display-xs-lh:  32px; --display-xs-tracking:  0;
+
+  /* Body text sizes */
+  --text-xl-size: 20px; --text-xl-lh: 30px;
+  --text-lg-size: 18px; --text-lg-lh: 28px;
+  --text-md-size: 16px; --text-md-lh: 24px;
+  --text-sm-size: 14px; --text-sm-lh: 20px;
+  --text-xs-size: 12px; --text-xs-lh: 18px;
+
+  /* Weights */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ---------- Transitions ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-med:  180ms;
+}
+
+/* -------------------------------------------------------------------------
+   Base element styles — semantic shortcuts
+   ------------------------------------------------------------------------- */
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+}
+
+.display-2xl { font-size: var(--display-2xl-size); line-height: var(--display-2xl-lh); letter-spacing: var(--display-2xl-tracking); font-weight: var(--weight-semibold); }
+.display-xl  { font-size: var(--display-xl-size);  line-height: var(--display-xl-lh);  letter-spacing: var(--display-xl-tracking);  font-weight: var(--weight-semibold); }
+.display-lg  { font-size: var(--display-lg-size);  line-height: var(--display-lg-lh);  letter-spacing: var(--display-lg-tracking);  font-weight: var(--weight-semibold); }
+.display-md  { font-size: var(--display-md-size);  line-height: var(--display-md-lh);  letter-spacing: var(--display-md-tracking);  font-weight: var(--weight-semibold); }
+.display-sm  { font-size: var(--display-sm-size);  line-height: var(--display-sm-lh);  font-weight: var(--weight-semibold); }
+.display-xs  { font-size: var(--display-xs-size);  line-height: var(--display-xs-lh);  font-weight: var(--weight-semibold); }
+
+.text-xl { font-size: var(--text-xl-size); line-height: var(--text-xl-lh); }
+.text-lg { font-size: var(--text-lg-size); line-height: var(--text-lg-lh); }
+.text-md { font-size: var(--text-md-size); line-height: var(--text-md-lh); }
+.text-sm { font-size: var(--text-sm-size); line-height: var(--text-sm-lh); }
+.text-xs { font-size: var(--text-xs-size); line-height: var(--text-xs-lh); }
+
+h1 { font-size: var(--display-sm-size); line-height: var(--display-sm-lh); font-weight: var(--weight-semibold); letter-spacing: -0.01em; color: var(--text-primary); margin: 0; }
+h2 { font-size: var(--display-xs-size); line-height: var(--display-xs-lh); font-weight: var(--weight-semibold); color: var(--text-primary); margin: 0; }
+h3 { font-size: var(--text-xl-size);    line-height: var(--text-xl-lh);    font-weight: var(--weight-semibold); color: var(--text-primary); margin: 0; }
+h4 { font-size: var(--text-lg-size);    line-height: var(--text-lg-lh);    font-weight: var(--weight-semibold); color: var(--text-primary); margin: 0; }
+p  { font-size: var(--text-md-size);    line-height: var(--text-md-lh);    color: var(--text-secondary); margin: 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
