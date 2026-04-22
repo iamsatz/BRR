@@ -63,12 +63,16 @@ function TweaksPanel({ tweaks, setTweaks, onClose }) {
 }
 
 function App() {
-  // Auth gate — if no session, go to login page
+  // Auth gate — Supabase session check
   useAEffect(() => {
-    try {
-      const session = JSON.parse(localStorage.getItem('brr-session') || 'null');
-      if (!session) window.location.href = 'Login.html';
-    } catch (e) { window.location.href = 'Login.html'; }
+    let mounted = true;
+    supabaseClient.auth.getSession().then(({ data: { session } }) => {
+      if (mounted && !session) window.location.href = 'Login.html';
+    });
+    const { data: { subscription } } = supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') window.location.href = 'Login.html';
+    });
+    return () => { mounted = false; subscription.unsubscribe(); };
   }, []);
 
   const [route, setRoute] = useAState(() => {
@@ -102,6 +106,9 @@ function App() {
 
   const dates = ['20 Apr 2026', '19 Apr 2026', '18 Apr 2026', '17 Apr 2026'];
   const date = dates[Math.max(0, Math.min(dates.length - 1, dateIndex))];
+  const MONTHS = {Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'};
+  const [d, m, y] = date.split(' ');
+  const dateISO = `${y}-${MONTHS[m]}-${d.padStart(2, '0')}`;
 
   return (
     <div style={{ display: 'flex', height: '100vh', background: 'var(--gray-50)' }} data-screen-label="Sales · Daily reconciliation">
@@ -113,7 +120,7 @@ function App() {
           onDateNext={() => setDateIndex(i => Math.max(0, i - 1))}
         />
         <div style={{ flex: 1, overflow: 'auto' }}>
-          {route === 'sales' ? <SalesPage tweaks={tweaks} /> :
+          {route === 'sales' ? <SalesPage tweaks={tweaks} date={dateISO} /> :
            route === 'dashboard' ? <div style={{padding:24,maxWidth:1280,margin:'0 auto'}}><DashboardScreen /></div> : (
             <div style={{ padding: 48, textAlign: 'center' }}>
               <div style={{ width: 56, height: 56, borderRadius: 9999, background: 'var(--brand-50)', display: 'grid', placeItems: 'center', margin: '0 auto' }}>

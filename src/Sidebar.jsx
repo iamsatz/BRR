@@ -103,7 +103,7 @@ function Sidebar({ route, onNavigate }) {
             <div style={{ fontSize: 11, color: 'var(--text-quaternary)' }}>Store manager</div>
           </div>
           <Icon name="log-out" size={16} style={{ color: 'var(--text-quaternary)', cursor: 'pointer' }}
-            onClick={() => { localStorage.removeItem('brr-session'); window.location.href = 'Login.html'; }} />
+            onClick={() => supabaseClient.auth.signOut()} />
         </div>
       </div>
     </aside>

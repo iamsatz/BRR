@@ -1,17 +1,18 @@
 // Brand-grouped collapsible cards for daily reconciliation.
 const { useState: useBState } = React;
 
-function BrandCard({ brand, locked, defaultOpen = true, onChange, savedAgo }) {
+function BrandCard({ brand, locked, defaultOpen = true, onChange, onRowEdit, savedAgo }) {
   const [open, setOpen] = useBState(defaultOpen);
   const [rows, setRows] = useBState(brand.sizes.map(s => ({
     ...s,
-    edited: false, flagged: false, noChange: false,
+    breakage: s.breakage || 0,
+    edited: false,
   })));
 
-  // Derived totals
+  // Derived totals — breakage reduces sold count
   const totals = rows.reduce((acc, r) => {
     const closingBottles = r.clsCases * r.bpc + r.clsBtl;
-    const sold = r.op - closingBottles;
+    const sold = r.op - closingBottles - (r.breakage || 0);
     const saleValue = Math.max(0, sold) * r.mrp;
     acc.op += r.op;
     acc.closing += closingBottles;
@@ -26,11 +27,16 @@ function BrandCard({ brand, locked, defaultOpen = true, onChange, savedAgo }) {
 
   const update = (i, key, raw) => {
     const v = raw === '' ? 0 : Math.max(0, parseInt(raw, 10) || 0);
-    setRows(rows.map((r, idx) => idx === i ? { ...r, [key]: v, edited: true } : r));
+    const updatedRow = { ...rows[i], [key]: v, edited: true };
+    setRows(rows.map((r, idx) => idx === i ? updatedRow : r));
+    if (onRowEdit) {
+      onRowEdit(brand.code, rows[i].size, {
+        cls_cases: key === 'clsCases' ? v : rows[i].clsCases,
+        cls_btl:   key === 'clsBtl'   ? v : rows[i].clsBtl,
+        breakage:  key === 'breakage'  ? v : (rows[i].breakage || 0),
+      });
+    }
   };
-
-  const activeSkus = brand.sizes.filter(s => s.op > 0).length;
-  const isInactive = brand.sizes.every(s => s.op === 0);
 
   return (
     <div style={{
@@ -94,7 +100,7 @@ function BrandCard({ brand, locked, defaultOpen = true, onChange, savedAgo }) {
               <tr style={{ background: '#fff', borderBottom: '1px solid var(--border-tertiary)' }}>
                 {[
                   { label: 'Size', w: 80 },
-                  { label: 'OP Bal', w: 80, right: true, help: 'Opening balance (bottles)' },
+                  { label: 'OP Bal', w: 80, right: true },
                   { label: 'CLS Cases', w: 92, right: true },
                   { label: 'CLS Btl', w: 92, right: true },
                   { label: 'Sold', w: 80, right: true, muted: true },
@@ -117,7 +123,7 @@ function BrandCard({ brand, locked, defaultOpen = true, onChange, savedAgo }) {
             <tbody>
               {rows.map((r, i) => {
                 const closingBottles = r.clsCases * r.bpc + r.clsBtl;
-                const sold = r.op - closingBottles;
+                const sold = r.op - closingBottles - (r.breakage || 0);
                 const value = Math.max(0, sold) * r.mrp;
                 const overcount = sold < 0;
                 return (
@@ -146,10 +152,10 @@ function BrandCard({ brand, locked, defaultOpen = true, onChange, savedAgo }) {
                       {sold}
                     </td>
                     <td style={{ padding: '10px 14px', textAlign: 'right', background: 'var(--gray-50)', fontVariantNumeric: 'tabular-nums', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>
-                      {sold > 0 ? fmtINR(value) : '\u20B90'}
+                      {sold > 0 ? fmtINR(value) : '₹0'}
                     </td>
                     <td style={{ padding: '10px 14px', textAlign: 'right' }}>
-                      <NumCell value={0} onChange={() => {}} readOnly={locked} muted width={60} />
+                      <NumCell value={r.breakage} onChange={e => update(i, 'breakage', e.target.value)} readOnly={locked} width={60} />
                     </td>
                     <td style={{ padding: '10px 14px', textAlign: 'right' }}>
                       <button style={{
